@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synthetic-demo-worker
+spec:
+  template:
+    spec:
+      hostNetwork: true
+      containers:
+        - name: worker
+          image: example.invalid/worker:1.0
+          securityContext:
+            privileged: true
